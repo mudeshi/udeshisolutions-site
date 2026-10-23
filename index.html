@@ -8,6 +8,7 @@
       name="description"
       content="Personalized math tutoring for students preparing for coursework, standardized tests, and advanced problem solving."
     />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -40,8 +41,8 @@
           <p class="eyebrow">USAMO Qualifier | AMC/AIME/SAT Math Expert</p>
           <h1 id="hero-title">Advanced Math Tutoring with Personalized Coaching</h1>
           <p class="hero-copy">
-            Math Tutor helping students build confidence in SAT Math, AMC/AIME
-            preparation, Calculus, Geometry, and Probability.
+            Personalized Math Tutoring to help students build confidence in SAT
+            Math, AMC/AIME, Algebra, Calculus, Geometry, and Probability
           </p>
           <div class="hero-actions">
             <a class="primary-button" href="https://booking.udeshisolutions.com">Schedule a session</a>
@@ -50,25 +51,30 @@
         </div>
       </section>
 
-      <section class="quick-strip" aria-label="What makes this tutoring different">
-        <div>
-          <strong>PRIMES-USA research</strong>
-          <span>Computational complexity research presented at the MIT PRIMES conference.</span>
+      <section class="credentials-section" aria-label="Credentials">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">Credentials</p>
         </div>
-        <div>
-          <strong>USAMO qualifier</strong>
-          <span>Five-time AIME qualifier with AMC 12 top 1% Distinguished Honor Roll.</span>
-        </div>
-        <div>
-          <strong>Turing Scholars</strong>
-          <span>Incoming UT Austin Turing Scholars student (Computer Science).</span>
+
+        <div class="quick-strip" aria-label="Credentials">
+          <div>
+            <strong>PRIMES-USA research</strong>
+            <span>Computational complexity research presented at the MIT PRIMES conference.</span>
+          </div>
+          <div>
+            <strong>Competition Math</strong>
+            <span>USAMO Qualifier, 5x AIME Qualifier, AMC 12 top 1% Distinguished Honor Roll</span>
+          </div>
+          <div>
+            <strong>Turing Scholars</strong>
+            <span>Incoming UT Austin Turing Scholars student (Computer Science).</span>
+          </div>
         </div>
       </section>
 
       <section class="section" id="services">
         <div class="section-heading">
           <p class="eyebrow">Services</p>
-          <h2>Support for the math that matters next.</h2>
         </div>
 
         <div class="service-grid">
@@ -84,8 +90,8 @@
           </article>
           <article class="service-card">
             <span>03</span>
-            <h3>Advanced coursework</h3>
-            <p>Calculus, Geometry, Probability, and deeper problem-solving for motivated students.</p>
+            <h3>Coursework</h3>
+            <p>Algebra, Calculus, Geometry, Probability, and deeper problem-solving for motivated students.</p>
           </article>
         </div>
       </section>
@@ -205,12 +211,7 @@
           <a class="primary-button" href="https://booking.udeshisolutions.com">Book a session</a>
         </div>
 
-        <form
-          class="contact-form"
-          action="mailto:luv.udeshi@gmail.com"
-          method="post"
-          enctype="text/plain"
-        >
+        <form class="contact-form" id="contact-form">
           <label>
             Name
             <input name="name" type="text" autocomplete="name" required />
@@ -223,6 +224,7 @@
             What can I help with?
             <textarea name="message" rows="5" required></textarea>
           </label>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
           <button class="form-button" type="submit">Send inquiry</button>
         </form>
       </section>
@@ -232,5 +234,59 @@
       <span>© 2026 Udeshi Solutions LLC</span>
       <a href="mailto:luv.udeshi@gmail.com">luv.udeshi@gmail.com</a>
     </footer>
+    <script>
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+
+      if (contactForm && formStatus) {
+        contactForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          const submitButton = contactForm.querySelector('button[type="submit"]');
+          const formData = new FormData(contactForm);
+          const payload = {
+            name: String(formData.get("name") || "").trim(),
+            email: String(formData.get("email") || "").trim(),
+            message: String(formData.get("message") || "").trim()
+          };
+
+          formStatus.textContent = "";
+          formStatus.className = "form-status";
+
+          if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+          }
+
+          try {
+            const response = await fetch("/api/contact", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(payload)
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+              throw new Error(data.error || "Could not send your message.");
+            }
+
+            contactForm.reset();
+            formStatus.textContent = "Your message has been sent.";
+            formStatus.className = "form-status success";
+          } catch (error) {
+            formStatus.textContent = error.message || "Could not send your message.";
+            formStatus.className = "form-status error";
+          } finally {
+            if (submitButton) {
+              submitButton.disabled = false;
+              submitButton.textContent = "Send inquiry";
+            }
+          }
+        });
+      }
+    </script>
   </body>
 </html>

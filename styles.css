@@ -99,11 +99,11 @@ a {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - 72px);
+  min-height: min(400px, calc(100vh - 72px));
   display: grid;
-  align-items: end;
+  align-items: start;
   overflow: hidden;
-  background: var(--deep);
+  background: #f7f5ef;
 }
 
 .hero-pattern,
@@ -117,32 +117,32 @@ a {
 .hero-pattern {
   overflow: hidden;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 78% 22%, rgba(200, 145, 50, 0.32), transparent 24%),
-    radial-gradient(circle at 82% 72%, rgba(31, 122, 90, 0.42), transparent 28%),
-    linear-gradient(135deg, #101928 0%, #16243a 48%, #233a5a 100%);
+    linear-gradient(rgba(22, 36, 58, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 36, 58, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(200, 145, 50, 0.22), transparent 24%),
+    radial-gradient(circle at 82% 72%, rgba(31, 122, 90, 0.18), transparent 28%),
+    linear-gradient(135deg, #fbfaf6 0%, #f4efe3 52%, #eef3f3 100%);
   background-size: 42px 42px, 42px 42px, auto, auto, auto;
 }
 
 .hero-pattern::before {
   content: "";
   position: absolute;
-  inset: 12% 8% 10% auto;
-  width: min(44vw, 560px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  inset: 10% 8% 10% auto;
+  width: min(42vw, 500px);
+  border: 1px solid rgba(22, 36, 58, 0.12);
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.02)),
-    repeating-linear-gradient(0deg, transparent 0 38px, rgba(255, 255, 255, 0.1) 39px 40px);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28)),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(22, 36, 58, 0.08) 39px 40px);
   transform: rotate(-3deg);
 }
 
 .hero-pattern span {
   position: absolute;
   right: max(32px, 12vw);
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(22, 36, 58, 0.42);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(24px, 4vw, 54px);
+  font-size: clamp(22px, 3.4vw, 42px);
   font-style: italic;
 }
 
@@ -153,7 +153,7 @@ a {
 .hero-pattern span:nth-child(2) {
   top: 39%;
   right: max(70px, 18vw);
-  color: rgba(200, 145, 50, 0.78);
+  color: rgba(184, 128, 40, 0.72);
 }
 
 .hero-pattern span:nth-child(3) {
@@ -163,21 +163,21 @@ a {
 .hero-pattern span:nth-child(4) {
   top: 72%;
   right: max(88px, 20vw);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(22, 36, 58, 0.32);
 }
 
 .hero-shade {
   background:
-    linear-gradient(90deg, rgba(12, 18, 31, 0.94) 0%, rgba(12, 18, 31, 0.78) 46%, rgba(12, 18, 31, 0.42) 100%),
-    linear-gradient(0deg, rgba(12, 18, 31, 0.58) 0%, rgba(12, 18, 31, 0) 56%);
+    linear-gradient(90deg, rgba(251, 250, 246, 0.94) 0%, rgba(251, 250, 246, 0.82) 46%, rgba(251, 250, 246, 0.38) 100%),
+    linear-gradient(0deg, rgba(251, 250, 246, 0.24) 0%, rgba(251, 250, 246, 0) 56%);
 }
 
 .hero-content {
   position: relative;
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 0 0 12vh;
-  color: white;
+  padding: 26px 0 0;
+  color: var(--deep);
 }
 
 .eyebrow {
@@ -200,20 +200,20 @@ a {
 
 .hero h1 {
   max-width: 700px;
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: clamp(28px, 3.5vw, 42px);
 }
 
 .hero-copy {
   max-width: 600px;
-  margin: 24px 0 0;
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 19px;
+  margin: 14px 0 0;
+  color: rgba(18, 24, 38, 0.84);
+  font-size: 17px;
   line-height: 1.55;
 }
 
 .hero-actions {
   gap: 14px;
-  margin-top: 34px;
+  margin-top: 24px;
   flex-wrap: wrap;
 }
 
@@ -239,12 +239,13 @@ a {
 }
 
 .secondary-button {
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--deep);
+  border: 1px solid rgba(22, 36, 58, 0.18);
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .secondary-button:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.9);
 }
 
 .quick-strip {
@@ -257,6 +258,22 @@ a {
   background: white;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
+}
+
+.credentials-section {
+  width: min(1120px, calc(100% - 48px));
+  margin: -54px auto 0;
+  position: relative;
+  z-index: 4;
+}
+
+.compact-heading {
+  margin-bottom: 14px;
+}
+
+.credentials-section .quick-strip {
+  width: 100%;
+  margin: 0;
 }
 
 .quick-strip div {
@@ -556,6 +573,22 @@ a {
   resize: vertical;
 }
 
+.form-status {
+  min-height: 24px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.form-status.success {
+  color: var(--accent-dark);
+}
+
+.form-status.error {
+  color: #a42525;
+}
+
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: 2px solid rgba(31, 122, 90, 0.18);
@@ -571,6 +604,11 @@ a {
   font: inherit;
   font-weight: 900;
   cursor: pointer;
+}
+
+.form-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
 .form-button:hover {
@@ -606,23 +644,23 @@ a {
   }
 
   .hero {
-    min-height: 760px;
+    min-height: 390px;
   }
 
   .hero-content {
     width: min(100% - 36px, 720px);
-    padding-bottom: 76px;
+    padding: 20px 0 0;
   }
 
   .hero-pattern::before {
     inset: 18% -20% 12% auto;
-    width: 420px;
-    opacity: 0.56;
+    width: 360px;
+    opacity: 0.6;
   }
 
   .hero-pattern span {
     right: 22px;
-    opacity: 0.46;
+    opacity: 0.42;
   }
 
   .quick-strip,
@@ -632,6 +670,11 @@ a {
   .review-grid,
   .contact-section {
     grid-template-columns: 1fr;
+  }
+
+  .credentials-section {
+    width: 100%;
+    margin-top: 0;
   }
 
   .quick-strip {
@@ -719,11 +762,11 @@ a {
   }
 
   .hero h1 {
-    font-size: 38px;
+    font-size: 26px;
   }
 
   .hero-copy {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .hero-pattern span {
@@ -736,6 +779,10 @@ a {
 
   .contact-form {
     padding: 16px;
+  }
+
+  .booking-label {
+    font-size: 18px;
   }
 
   .quote-rotator,
