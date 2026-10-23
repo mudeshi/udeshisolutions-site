@@ -46,6 +46,7 @@
 - Checked responsive behavior at 320px, 390px, 768px, and 1440px widths; no horizontal overflow found.
 - Tightened small-mobile spacing so the contact form has more usable width.
 - Removed the phone number and email address from the Contact section and footer; visitors reach out through the contact form.
+- Removed "Incoming" from the Turing Scholars credential and About list item.
 
 ## Notes
 
