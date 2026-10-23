@@ -530,17 +530,6 @@ a {
   margin-bottom: 28px;
 }
 
-.contact-methods {
-  display: grid;
-  gap: 10px;
-  margin: 0 0 28px;
-}
-
-.contact-methods a {
-  color: var(--ink);
-  font-weight: 900;
-}
-
 .contact-form {
   display: grid;
   gap: 16px;
@@ -621,11 +610,6 @@ a {
   justify-content: space-between;
   color: var(--muted);
   border-top: 1px solid var(--line);
-}
-
-.site-footer a {
-  font-weight: 800;
-  color: var(--ink);
 }
 
 @media (max-width: 880px) {
